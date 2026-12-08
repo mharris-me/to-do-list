@@ -1,0 +1,176 @@
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        to bottom right,
+        #4a080f,
+        #101b3d,
+        #050816
+    );
+
+    color: white;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* HEADER */
+
+header {
+    background: linear-gradient(
+        to right,
+        #681522,
+        #172c58
+    );
+
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: white;
+}
+
+
+/* SECTIONS */
+
+.section {
+    background: #111a30;
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+
+    border: 1px solid #39435f;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.section h2 {
+    margin-bottom: 8px;
+    color: #b9caff;
+}
+
+.subtitle {
+    color: #d0d5e2;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* TASK CHECKLIST */
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 5px;
+
+    border-bottom: 1px solid #343d56;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: #8caaff;
+    cursor: pointer;
+}
+
+.task label {
+    flex: 1;
+    color: white;
+    cursor: pointer;
+}
+
+.task input:checked + label {
+    text-decoration: line-through;
+    color: #929bb0;
+}
+
+.time {
+    color: #c1cbe0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* WORKOUT EXERCISES */
+
+.workout {
+    background: #292b43;
+    color: white;
+
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.workout h3 {
+    color: #ffb8b8;
+    margin-bottom: 5px;
+}
+
+.workout p {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.workout input {
+    accent-color: #8caaff;
+}
+
+.workout label {
+    color: white;
+    cursor: pointer;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 13px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .time {
+        font-size: 10px;
+    }
+
+}

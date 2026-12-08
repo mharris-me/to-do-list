@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Daily Planner</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        to bottom right,
+        #4a080f,
+        #101b3d,
+        #050816
+    );
+    color: #ffffff;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(
+        to right,
+        #681522,
+        #172c58
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #ffffff;
+}
+
+/* PROGRESS BAR */
+
+.progress-box {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    background: #343b55;
+    height: 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+#progress {
+    background: #a8bfff;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+/* SECTIONS */
+
+.section {
+    background: #111a30;
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #39435f;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.section h2 {
+    margin-bottom: 8px;
+    color: #b9caff;
+}
+
+.subtitle {
+    color: #d0d5e2;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* CHECKLIST */
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 5px;
+    border-bottom: 1px solid #343d56;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+    accent-color: #8caaff;
+    cursor: pointer;
+}
+
+.task label {
+    flex: 1;
+    color: white;
+    cursor: pointer;
+}
+
+.task input:checked + label {
+    text-decoration: line-through;
+    color: #929bb0;
+}
+
+.time {
+    color: #c1cbe0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* WORKOUT */
+
+.workout {
+    background: #292b43;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.workout strong {
+    color: #ffb8b8;
+}
+
+.workout p {
+    color: white;
+    margin-top: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 13px;
+}
+
+/* BUTTON */
+
+button {
+    background: #263f78;
+    color: white;
+    border: 1px solid #607dbb;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #395a9c;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 500px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .time {
+        font-size: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>My Daily Planner</h1>
+
+    <p>A little progress every day adds up.</p>
+
+    <div class="progress-box">
+
+        <strong id="progress-text">
+            0% Completed
+        </strong>
+
+        <div class="progress-bar">
+            <div id="progress"></div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- SCHOOL SECTION -->
+
+<section class="section">
+
+    <h2>🎓 School & Studying</h2>
+
+    <p class="subtitle">
+        Start the morning off strong.
+    </p>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Wake up and get ready for school</label>
+        <span class="time">7:00 AM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Eat breakfast and pack school supplies</label>
+        <span class="time">7:30 AM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Review Information Architecture notes</label>
+        <span class="time">9:00 AM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Complete Figma wireframe assignment</label>
+        <span class="time">10:00 AM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Study Web Accessibility principles</label>
+        <span class="time">11:00 AM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Review speech class notes</label>
+        <span class="time">12:00 PM</span>
+    </div>
+
+</section>
+
+
+<!-- GYM SECTION -->
+
+<section class="section">
+
+    <h2>🏋️ Leg Day Workout</h2>
+
+    <p class="subtitle">
+        Focus on form, strength, and consistency.
+    </p>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Warm up - 5 to 10 minutes walking</label>
+        <span class="time">2:00 PM</span>
+    </div>
+
+    <div class="workout">
+        <strong>Barbell Squats</strong>
+        <p>3 sets × 8-10 reps</p>
+    </div>
+
+    <div class="workout">
+        <strong>Leg Press</strong>
+        <p>3 sets × 10-12 reps</p>
+    </div>
+
+    <div class="workout">
+        <strong>Romanian Deadlifts</strong>
+        <p>3 sets × 10 reps</p>
+    </div>
+
+    <div class="workout">
+        <strong>Leg Extensions</strong>
+        <p>3 sets × 12 reps</p>
+    </div>
+
+    <div class="workout">
+        <strong>Hamstring Curls</strong>
+        <p>3 sets × 12 reps</p>
+    </div>
+
+    <div class="workout">
+        <strong>Standing Calf Raises</strong>
+        <p>3 sets × 15 reps</p>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Cool down and stretch</label>
+        <span class="time">3:00 PM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Drink water and eat a recovery snack</label>
+    </div>
+
+</section>
+
+
+<!-- WORK SECTION -->
+
+<section class="section">
+
+    <h2>🍔 Work Shift</h2>
+
+    <p class="subtitle">
+        Clock in, stay productive, and get through the shift.
+    </p>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Arrive and clock in</label>
+        <span class="time">4:00 PM</span>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Wash hands and prepare workstation</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Restock cups, lids, napkins, and utensils</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Prepare food ingredients and supplies</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Take customer orders and handle payments</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Prepare and package customer orders</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Clean counters and sanitize work surfaces</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Restock inventory during slower periods</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Complete assigned closing duties</label>
+    </div>
+
+    <div class="task">
+        <input type="checkbox" class="check">
+        <label>Clock out and head home</label>
+        <span class="time">10:00 PM</span>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    You did what you could today.
+    Be proud of yourself!
+
+</footer>
+
+
+<button onclick="resetTasks()">
+    Reset Daily Checklist
+</button>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const checkboxes = document.querySelectorAll(".check");
+
+function updateProgress() {
+
+    const total = checkboxes.length;
+
+    const completed = document.querySelectorAll(
+        ".check:checked"
+    ).length;
+
+    const percentage = Math.round(
+        (completed / total) * 100
+    );
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+    document.getElementById("progress-text").textContent =
+        percentage + "% Completed";
+
+}
+
+checkboxes.forEach(box => {
+
+    box.addEventListener("change", updateProgress);
+
+});
+
+function resetTasks() {
+
+    checkboxes.forEach(box => {
+        box.checked = false;
+    });
+
+    updateProgress();
+
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
